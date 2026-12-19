@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #FF6B00;
+  --color-brand-hover: #E55F00;
+  --color-brand-soft: #FFF4EC;
+  --color-ink: #0A0A0A;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sviShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.svi-skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
+  background-size: 200% 100%;
+  animation: sviShimmer 1.4s ease infinite;
+}
+
+@keyframes sviIntroProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.svi-intro-bar {
+  transform-origin: left center;
+  animation: sviIntroProgress 3s linear forwards;
+}
+
+/* Thermal Barcode / QR Print Portal (TSC TE / TP Series) */
+#svi-thermal-print-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  #svi-thermal-print-root {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .svi-print-page {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .svi-print-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svi-skeleton,
+  .svi-intro-bar {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

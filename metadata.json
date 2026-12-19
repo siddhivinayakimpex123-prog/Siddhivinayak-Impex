@@ -1,0 +1,6 @@
+{
+  "name": "Sri Siddhi Vinayak Impex",
+  "description": "Fast, GST-ready hardware and building materials storefront with instant cached catalog, secured admin thermal barcode/QR label printing, and intro splash manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

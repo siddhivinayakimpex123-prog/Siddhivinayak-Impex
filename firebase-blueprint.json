@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Hardware or building material SKU stocked by Sri Siddhi Vinayak Impex",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[A-Z0-9\\-_]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategoryId": { "type": "string", "maxLength": 128 },
+        "subcategoryName": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "mrp": { "type": "number" },
+        "price": { "type": "number" },
+        "wholesaleRate": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "hsnCode": { "type": "string", "maxLength": 20 },
+        "unit": { "type": "string", "maxLength": 32 },
+        "inStock": { "type": "boolean" },
+        "stockQty": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "sku", "name", "brandId", "brandName", "categoryId", "categoryName", "mrp", "price", "gstRate", "inStock", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Authorized hardware manufacturer or supplier brand",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "code", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Top-level product category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "slug", "createdAt"]
+    },
+    "Subcategory": {
+      "title": "Subcategory",
+      "description": "Secondary grouping under a top-level category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "categoryId", "name", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage hero or 360-degree showcase banner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "targetCategoryId": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "title", "imageUrl", "active", "createdAt"]
+    },
+    "IntroSplashSetting": {
+      "title": "IntroSplashSetting",
+      "description": "Configuration for the full-screen 3-second intro video splash screen",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "mobileFit": { "type": "string", "enum": ["contain", "cover"] },
+        "useDefaultLogo": { "type": "boolean" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["enabled", "videoUrl", "mobileFit", "useDefaultLogo", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with isolated role and contact details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with GST breakdown",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI_ON_DELIVERY"] },
+        "subtotal": { "type": "number" },
+        "gstTotal": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "customerName", "customerPhone", "deliveryAddress", "paymentMethod", "subtotal", "gstTotal", "grandTotal", "itemCount", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products; admin-only writes."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Publicly readable hardware brands; admin-only writes."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories; admin-only writes."
+    },
+    "/subcategories/{subcategoryId}": {
+      "schema": { "$ref": "#/entities/Subcategory" },
+      "description": "Publicly readable subcategories; admin-only writes."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Publicly readable hero and 360 banners; admin-only writes."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/IntroSplashSetting" },
+      "description": "Store settings including introSplash; publicly readable, admin-only writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": "AdminRegistry",
+      "description": "Trusted admin UID registry; read by owner or admin, writes denied from client."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with GST totals; owner or admin read, verified user create, admin status update."
+    }
+  }
+}
